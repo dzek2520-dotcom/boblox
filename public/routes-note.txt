@@ -1,0 +1,1 @@
+The public/manus-routes.json file is served as the Webdev route manifest. Boblox uses one client route and query/path parsing for game sessions.

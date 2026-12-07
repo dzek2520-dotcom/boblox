@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: boblox-game-hub
+    runtime: docker
+    plan: standard
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    disk:
+      name: boblox-data
+      mountPath: /var/data
+      sizeGB: 20
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: DATA_DIR
+        value: /var/data
+      - key: UPLOAD_DIR
+        value: /var/data/games
+      - key: APK_BUILDER_ENABLED
+        value: "true"

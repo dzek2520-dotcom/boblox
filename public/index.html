@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Играй в HTML-игры сообщества Boblox, делись комнатами и публикуй свои проекты.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Boblox — игры сообщества</title>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Boblox — на главную">
+        <span class="brand-mark"><i></i><b></b></span>
+        <span class="brand-name">boblox</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <button class="nav-link active" data-view="discover">Обзор</button>
+        <button class="nav-link" data-view="editor">Редактор</button>
+        <button class="nav-link" data-view="library">Мои игры</button>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-button" id="installButton" aria-label="Установить приложение" title="Установить на телефон" hidden>↓</button>
+        <label class="player-chip" for="playerName"><span class="avatar">B</span><input id="playerName" aria-label="Ваше имя" maxlength="24" value="Игрок" autocomplete="nickname"></label>
+        <button class="primary-button compact" data-open-upload>＋ <span>Загрузить</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="view active-view" id="view-discover" aria-labelledby="heroTitle">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="live-dot"></span> ИГРЫ СООБЩЕСТВА</p>
+            <h1 id="heroTitle">Твоя следующая<br><span>любимая игра</span> здесь.</h1>
+            <p class="hero-text">Открывай игры, приглашай друзей и публикуй свои — прямо с телефона.</p>
+            <div class="hero-actions">
+              <button class="primary-button" id="exploreButton">Исследовать игры <span aria-hidden="true">↗</span></button>
+              <button class="text-button" data-view="editor">Создать игру <span aria-hidden="true">＋</span></button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="floating-tile tile-back">✦</div>
+            <div class="floating-tile tile-front"><span>BOBLOX</span><b>PLAY</b><i>▶</i></div>
+            <div class="hero-caption"><span class="tiny-avatar">B</span> Тысячи способов играть</div>
+          </div>
+        </section>
+
+        <section class="section-head" id="catalogTop">
+          <div><p class="eyebrow muted">КАТАЛОГ</p><h2>Игры для тебя</h2></div>
+          <div class="catalog-controls">
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" placeholder="Найти игру" autocomplete="off"></label>
+            <button class="filter-button active" data-filter="all">Все игры</button>
+            <button class="filter-button" data-filter="multi">Мультиплеер</button>
+            <button class="filter-button" data-filter="solo">Одиночные</button>
+          </div>
+        </section>
+        <div class="catalog-layout">
+          <div class="game-grid" id="gameGrid" aria-live="polite"><div class="loading-state">Загружаем игры…</div></div>
+          <aside class="side-promo">
+            <div class="promo-icon">✦</div><p class="eyebrow muted">ТВОЯ ИДЕЯ — ТВОЯ ИГРА</p><h3>Собери игру<br>своими руками.</h3><p>Загрузи HTML или начни в редакторе — и поделись ссылкой с друзьями.</p><button class="soft-button" data-view="editor">Открыть редактор <span>↗</span></button>
+            <div class="promo-note"><span class="tiny-avatar">B</span><span>Создавай. Публикуй. Играй.</span></div>
+          </aside>
+        </div>
+        <section class="creator-strip"><div><p class="eyebrow muted">ТВОЯ ИГРА, ТВОИ ПРАВИЛА</p><h2>Каждый может быть создателем.</h2><p>Публикуй одиночные HTML-игры или делись комнатой для игры с друзьями.</p></div><button class="primary-button" data-open-upload>Опубликовать игру <span>↗</span></button></section>
+      </section>
+
+      <section class="view" id="view-library" aria-labelledby="libraryTitle">
+        <div class="page-heading"><p class="eyebrow muted">ТВОЯ БИБЛИОТЕКА</p><h1 id="libraryTitle">Мои игры</h1><p>Игры, которые ты опубликовал в Boblox.</p></div>
+        <div class="game-grid" id="myGameGrid"><div class="loading-state">Загружаем игры…</div></div>
+        <div class="empty-panel" id="emptyLibrary" hidden><div class="empty-symbol">＋</div><h2>Здесь пока пусто</h2><p>Загрузи игру или создай новую в редакторе.</p><button class="primary-button" data-open-upload>Загрузить игру</button></div>
+      </section>
+
+      <section class="view" id="view-editor" aria-labelledby="editorTitle">
+        <div class="page-heading editor-heading"><div><p class="eyebrow muted">BOBLOX STUDIO</p><h1 id="editorTitle">Редактор игр</h1><p>Пиши HTML, смотри preview и публикуй одним нажатием.</p></div><div class="editor-heading-actions"><button class="soft-button" id="loadExample">Загрузить пример</button><button class="primary-button" id="publishEditor">Опубликовать <span>↗</span></button></div></div>
+        <div class="editor-form-row"><label>Название игры<input id="editorGameTitle" maxlength="60" value="Моя новая игра" placeholder="Название"></label><label>Режим<select id="editorGameMode"><option value="solo">Одиночная</option><option value="multi">Мультиплеер (Boblox Bridge)</option></select></label></div>
+        <div class="editor-workspace">
+          <div class="code-panel"><div class="panel-toolbar"><span><i class="file-dot"></i> index.html</span><span id="editorStatus">HTML</span></div><textarea id="codeEditor" spellcheck="false" aria-label="HTML игры" autocapitalize="off" autocomplete="off"></textarea><div class="panel-foot"><span>HTML · CSS · JavaScript</span><button class="text-button small" id="refreshPreview">↻ Обновить preview</button></div></div>
+          <div class="preview-panel"><div class="panel-toolbar"><span>Предпросмотр</span><span class="preview-state"><i></i> Локально</span></div><div class="editor-preview" id="editorPreview"><div class="preview-placeholder"><span class="preview-glyph">▶</span><p>Твой preview появится здесь</p><button class="soft-button" id="previewButton">Запустить preview</button></div></div></div>
+        </div>
+        <p class="editor-hint">Сетевой режим доступен играм, которые используют <code>window.Boblox.send()</code> и <code>window.Boblox.on()</code>. В редакторе можно сохранить одиночную или сетевую HTML-игру.</p>
+      </section>
+
+      <section class="view" id="view-play" aria-labelledby="playTitle">
+        <div class="play-toolbar"><button class="back-button" id="backToCatalog">← <span>Каталог</span></button><div class="play-title-wrap"><h1 id="playTitle">Игра</h1><span id="roomBadge" class="room-badge" hidden></span></div><div class="play-actions"><button class="soft-button" id="inviteButton" hidden>Пригласить <span>↗</span></button><button class="icon-button" id="downloadApk" title="Собрать APK">▣</button></div></div>
+        <div class="play-frame-wrap"><iframe id="gameFrame" title="Boblox game" sandbox="allow-scripts allow-forms allow-pointer-lock allow-downloads" referrerpolicy="no-referrer"></iframe><div class="play-loading" id="playLoading"><span class="spinner"></span><p>Запускаем игру…</p></div></div>
+        <div class="play-status"><span><i class="live-dot"></i><span id="connectionLabel">Одиночная игра</span></span><span id="playerCount">1 игрок</span><button class="text-button small" id="androidProjectLink">Android-проект</button></div>
+        <div class="multiplayer-panel" id="multiplayerPanel" hidden><div><b>Комната друзей</b><span id="roomStatus">Подключаемся…</span></div><div class="chat-row"><input id="chatInput" maxlength="200" placeholder="Сообщение игрокам"><button id="sendChat" class="soft-button">Отправить</button></div><div id="chatLog" class="chat-log" aria-live="polite"></div></div>
+      </section>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Навигация телефона"><button class="active" data-view="discover"><span>⌂</span>Обзор</button><button data-view="library"><span>▦</span>Мои игры</button><button data-view="editor"><span class="plus-nav">＋</span>Создать</button></nav>
+    <footer class="site-footer"><a class="brand small-brand" href="/"><span class="brand-mark"><i></i><b></b></span><span class="brand-name">boblox</span></a><span>Игры, созданные сообществом.</span><a href="/about.html">О проекте</a></footer>
+  </div>
+
+  <dialog class="upload-dialog" id="uploadDialog">
+    <form id="uploadForm" class="dialog-card" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow muted">НОВАЯ ИГРА</p><h2>Опубликовать игру</h2></div><button class="close-button" id="closeUpload" type="button" aria-label="Закрыть">×</button></div>
+      <p class="dialog-copy">Загрузи HTML-файл или ZIP-архив с <code>index.html</code> в корне.</p>
+      <label class="drop-zone" id="dropZone"><input type="file" id="gameFile" name="game" accept=".html,.htm,.zip,text/html,application/zip" required><span class="upload-glyph">↑</span><b id="fileLabel">Выбрать HTML или ZIP</b><small>До 25 МБ · HTML или ZIP</small></label>
+      <div class="form-grid"><label>Название<input name="title" id="uploadTitle" maxlength="60" placeholder="Например, Космический раннер" required></label><label>Твой ник<input name="owner" id="uploadOwner" maxlength="24" placeholder="Игрок" required></label></div>
+      <label>Описание<textarea name="description" id="uploadDescription" maxlength="220" rows="2" placeholder="Коротко расскажи об игре"></textarea></label>
+      <label>Публикация<select name="mode" id="uploadMode"><option value="solo">Одиночная игра</option><option value="multi">Для комнаты с друзьями</option></select></label>
+      <div class="upload-progress" id="uploadProgress" hidden><span></span><b>Загружаем и проверяем файлы…</b></div>
+      <p class="form-error" id="uploadError" hidden></p><button class="primary-button full-button" id="uploadSubmit" type="submit">Загрузить и опубликовать <span>↗</span></button>
+      <small class="disclaimer">Публикуй только игры, на которые у тебя есть права. Загруженный HTML запускается в изолированном фрейме.</small>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

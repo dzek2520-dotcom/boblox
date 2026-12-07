@@ -1,0 +1,25 @@
+{
+  "name": "boblox-game-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mobile-first Boblox community game hub with uploads, WebSocket rooms and Android APK export.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20 <23"
+  },
+  "packageManager": "npm@10.8.2",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check public/app.js && node --check public/boblox-runtime.js && node --check lib/upload.js && node --check lib/android-project.js && node --check scripts/smoke-test.js",
+    "smoke": "node scripts/smoke-test.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "express-rate-limit": "7.5.0",
+    "jszip": "3.10.1",
+    "multer": "^2.5.0",
+    "ws": "^8.23.1",
+    "yauzl": "^3.4.0"
+  }
+}
